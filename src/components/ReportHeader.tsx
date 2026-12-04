@@ -1,0 +1,94 @@
+import { Button, Container, Stack, Typography } from "@mui/material";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
+import SlideshowOutlinedIcon from "@mui/icons-material/SlideshowOutlined";
+import { EditorHeader } from "./StyledComponents";
+
+interface ReportHeaderProps {
+  uploading: boolean;
+  onClearReport: () => void;
+  onLoadSampleData: () => void;
+}
+
+export default function ReportHeader({
+  uploading,
+  onClearReport,
+  onLoadSampleData,
+}: ReportHeaderProps) {
+  return (
+    <EditorHeader>
+      <Container maxWidth="lg">
+        <Stack spacing={2}>
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{ alignItems: "center", color: "primary.main" }}
+          >
+            <DescriptionOutlinedIcon />
+            <Typography variant="subtitle2">
+              Project Report Generator
+            </Typography>
+          </Stack>
+          <Stack
+            direction={{ xs: "column", md: "row" }}
+            spacing={2}
+            sx={{
+              justifyContent: "space-between",
+              alignItems: { xs: "flex-start", md: "center" },
+            }}
+          >
+            <Stack spacing={0.75}>
+              <Typography variant="h4" component="h1">
+                Project status report
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Enter project information once to prepare your client report and
+                status meeting deck.
+              </Typography>
+            </Stack>
+            <Stack
+              direction="row"
+              spacing={1}
+              useFlexGap
+              sx={{ flexWrap: "wrap" }}
+            >
+              <Button
+                type="button"
+                variant="outlined"
+                color="error"
+                disabled={uploading}
+                onClick={onClearReport}
+              >
+                Clear report
+              </Button>
+              <Button
+                type="button"
+                variant="outlined"
+                disabled={uploading}
+                onClick={onLoadSampleData}
+              >
+                Load sample data
+              </Button>
+              <Button
+                type="button"
+                variant="contained"
+                startIcon={<PictureAsPdfOutlinedIcon />}
+                disabled
+              >
+                Export PDF
+              </Button>
+              <Button
+                type="button"
+                variant="contained"
+                startIcon={<SlideshowOutlinedIcon />}
+                disabled
+              >
+                Export PowerPoint
+              </Button>
+            </Stack>
+          </Stack>
+        </Stack>
+      </Container>
+    </EditorHeader>
+  );
+}
