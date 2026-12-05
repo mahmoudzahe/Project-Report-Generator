@@ -9,11 +9,13 @@ import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
 import SlideshowOutlinedIcon from "@mui/icons-material/SlideshowOutlined";
 import { EditorHeader } from "./StyledComponents";
+import type { ExportFormat } from "../hooks/useReportExport";
 
 interface ReportHeaderProps {
   uploading: boolean;
-  exporting: boolean;
+  exporting: ExportFormat | null;
   onExportPdf: () => void;
+  onExportPptx: () => void;
   onClearReport: () => void;
   onLoadSampleData: () => void;
 }
@@ -22,6 +24,7 @@ export default function ReportHeader({
   uploading,
   exporting,
   onExportPdf,
+  onExportPptx,
   onClearReport,
   onLoadSampleData,
 }: ReportHeaderProps) {
@@ -66,7 +69,7 @@ export default function ReportHeader({
                 type="button"
                 variant="outlined"
                 color="error"
-                disabled={uploading || exporting}
+                disabled={uploading || exporting !== null}
                 onClick={onClearReport}
               >
                 Clear report
@@ -74,7 +77,7 @@ export default function ReportHeader({
               <Button
                 type="button"
                 variant="outlined"
-                disabled={uploading || exporting}
+                disabled={uploading || exporting !== null}
                 onClick={onLoadSampleData}
               >
                 Load sample data
@@ -83,24 +86,33 @@ export default function ReportHeader({
                 type="button"
                 variant="contained"
                 startIcon={
-                  exporting ? (
+                  exporting === "pdf" ? (
                     <CircularProgress size={18} color="inherit" />
                   ) : (
                     <PictureAsPdfOutlinedIcon />
                   )
                 }
-                disabled={uploading || exporting}
+                disabled={uploading || exporting !== null}
                 onClick={onExportPdf}
               >
-                {exporting ? "Exporting PDF..." : "Export PDF"}
+                {exporting === "pdf" ? "Exporting PDF..." : "Export PDF"}
               </Button>
               <Button
                 type="button"
                 variant="contained"
-                startIcon={<SlideshowOutlinedIcon />}
-                disabled
+                startIcon={
+                  exporting === "pptx" ? (
+                    <CircularProgress size={18} color="inherit" />
+                  ) : (
+                    <SlideshowOutlinedIcon />
+                  )
+                }
+                disabled={uploading || exporting !== null}
+                onClick={onExportPptx}
               >
-                Export PowerPoint
+                {exporting === "pptx"
+                  ? "Exporting PowerPoint..."
+                  : "Export PowerPoint"}
               </Button>
             </Stack>
           </Stack>
