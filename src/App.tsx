@@ -23,8 +23,13 @@ export default function App() {
   const report = useReportForm();
   const { control, getValues } = report.form;
   const actions = useReportActions(report);
-  const { exporting, exportError, handleExportPdf, clearExportError } =
-    useReportExport(report.form);
+  const {
+    exporting,
+    exportError,
+    handleExportPdf,
+    handleExportPptx,
+    clearExportError,
+  } = useReportExport(report.form);
 
   return (
     <ThemeProvider theme={theme}>
@@ -33,6 +38,7 @@ export default function App() {
         uploading={actions.uploading}
         exporting={exporting}
         onExportPdf={handleExportPdf}
+        onExportPptx={handleExportPptx}
         onClearReport={actions.handleClearReport}
         onLoadSampleData={actions.handleLoadSampleData}
       />
