@@ -1,4 +1,10 @@
-import { Button, Container, Stack, Typography } from "@mui/material";
+import {
+  Button,
+  CircularProgress,
+  Container,
+  Stack,
+  Typography,
+} from "@mui/material";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
 import SlideshowOutlinedIcon from "@mui/icons-material/SlideshowOutlined";
@@ -6,12 +12,16 @@ import { EditorHeader } from "./StyledComponents";
 
 interface ReportHeaderProps {
   uploading: boolean;
+  exporting: boolean;
+  onExportPdf: () => void;
   onClearReport: () => void;
   onLoadSampleData: () => void;
 }
 
 export default function ReportHeader({
   uploading,
+  exporting,
+  onExportPdf,
   onClearReport,
   onLoadSampleData,
 }: ReportHeaderProps) {
@@ -56,7 +66,7 @@ export default function ReportHeader({
                 type="button"
                 variant="outlined"
                 color="error"
-                disabled={uploading}
+                disabled={uploading || exporting}
                 onClick={onClearReport}
               >
                 Clear report
@@ -64,7 +74,7 @@ export default function ReportHeader({
               <Button
                 type="button"
                 variant="outlined"
-                disabled={uploading}
+                disabled={uploading || exporting}
                 onClick={onLoadSampleData}
               >
                 Load sample data
@@ -72,10 +82,17 @@ export default function ReportHeader({
               <Button
                 type="button"
                 variant="contained"
-                startIcon={<PictureAsPdfOutlinedIcon />}
-                disabled
+                startIcon={
+                  exporting ? (
+                    <CircularProgress size={18} color="inherit" />
+                  ) : (
+                    <PictureAsPdfOutlinedIcon />
+                  )
+                }
+                disabled={uploading || exporting}
+                onClick={onExportPdf}
               >
-                Export PDF
+                {exporting ? "Exporting PDF..." : "Export PDF"}
               </Button>
               <Button
                 type="button"

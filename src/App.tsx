@@ -16,18 +16,23 @@ import Branding from "./components/Branding";
 import ConfirmationDialog from "./components/ConfirmationDialog";
 import { useReportForm } from "./hooks/useReportForm";
 import { useReportActions } from "./hooks/useReportActions";
+import { useReportExport } from "./hooks/useReportExport";
 import { theme } from "./theme";
 
 export default function App() {
   const report = useReportForm();
   const { control, getValues } = report.form;
   const actions = useReportActions(report);
+  const { exporting, exportError, handleExportPdf, clearExportError } =
+    useReportExport(report.form);
 
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <ReportHeader
         uploading={actions.uploading}
+        exporting={exporting}
+        onExportPdf={handleExportPdf}
         onClearReport={actions.handleClearReport}
         onLoadSampleData={actions.handleLoadSampleData}
       />
@@ -38,6 +43,11 @@ export default function App() {
           onSubmit={(event) => event.preventDefault()}
           spacing={2.5}
         >
+          {exportError && (
+            <Alert severity="error" onClose={clearExportError}>
+              {exportError}
+            </Alert>
+          )}
           {report.storageError && (
             <Alert severity="warning">{report.storageError}</Alert>
           )}
